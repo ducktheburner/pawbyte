@@ -1,0 +1,45 @@
+name: Pawbyte Windows preview
+
+on:
+  push:
+    branches: [windows-dev]
+    paths:
+      - 'windows/**'
+      - 'src/physics.hpp'
+      - 'src/interaction.hpp'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure native Win32 build (x64)
+        run: cmake -S windows -B build-windows -A x64
+      - name: Build and test
+        run: |
+          cmake --build build-windows --config Release --parallel
+          ctest --test-dir build-windows -C Release --output-on-failure
+      - name: Package portable executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-windows | Out-Null
+          Copy-Item build-windows/Release/Pawbyte.exe dist-windows/Pawbyte.exe
+          Copy-Item windows/README.md dist-windows/README.md
+          Copy-Item LICENSE dist-windows/LICENSE
+          Compress-Archive -Path dist-windows/Pawbyte.exe,dist-windows/README.md,dist-windows/LICENSE -DestinationPath Pawbyte-Windows-x64-0.3.0.zip -Force
+          $hash = (Get-FileHash Pawbyte-Windows-x64-0.3.0.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Pawbyte-Windows-x64-0.3.0.zip" | Set-Content -Encoding ascii Pawbyte-Windows-x64-0.3.0.zip.sha256
+      - name: Upload Windows executable and archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawbyte-windows-x64
+          path: |
+            dist-windows/Pawbyte.exe
+            Pawbyte-Windows-x64-0.3.0.zip
+            Pawbyte-Windows-x64-0.3.0.zip.sha256
+          if-no-files-found: error
