@@ -1,12 +1,18 @@
 # Pawbyte 0.3.0 — multi-desktop preview
 
-One Arch package, original pixel-art desktop pets, four compositor adapters.
+An Arch source package for four Linux desktop environments, plus a portable Windows x64 build on the `windows-dev` branch.
 Pawbyte keeps the 0.2.0 interactions, controls, physics, original assets and lightweight design.
 The native C++ Qt engine serves KDE, Hyprland and Niri. GNOME has a native Shell
 extension with the same physics constants and interaction behavior ported to JavaScript;
 no separate Qt process runs in GNOME.
 
-## Installation / upgrade
+## Windows 10/11 (x64): installation / upgrade
+
+See the [Windows guide](WINDOWS.md). Download `Pawbyte-Windows-x64-0.3.0.zip` from the [release](https://github.com/ducktheburner/pawbyte/releases/tag/v0.3.0) if attached, or get the artifact from the [successful Windows build](https://github.com/ducktheburner/pawbyte/actions/runs/52594432167). Quit an older instance, extract the ZIP, and double-click `Pawbyte.exe`. No administrator permissions or separate Qt runtime are required.
+
+The native notification area menu offers all v0.2.0 pet interactions, count, sizes, speed, FPS, pause/hide, respawn, fullscreen preference and optional per-user login startup.
+
+## Arch Linux: installation / upgrade
 Quit any running older Pawbyte instance. Extract the ZIP, open a terminal inside
 the extracted folder and run:
 ```sh
@@ -43,7 +49,7 @@ GNOME extension enablement persists across logins; the "Show pets at login" togg
 chooses whether pets begin visible. To fully stop Pawbyte, choose Quit or disable
 the extension. GNOME overview and lock screen hide all pet actors.
 
-## Interaction controls (all four)
+## Interaction controls (Linux and Windows)
 - Left click: pat, heart and small hop.
 - Double click: play, bigger jump and star.
 - Right click: feed a treat; brief stationary snack reaction.
@@ -74,7 +80,12 @@ a fullscreen overlay. No accounts, telemetry, network calls or ads.
 KWin sends local geometry only. Native IPC reads local compositor responses
 in memory, uses geometry/workspace fields, and does not persist titles or identifiers.
 
-## Remove
+## Remove on Windows
+
+Disable **Launch at login**, quit Pawbyte, and delete the extracted folder.
+Optional: delete only `%LOCALAPPDATA%\Pawbyte\settings.ini`.
+
+## Remove on Arch Linux
 Quit Pawbyte and disable its KWin bridge or GNOME extension, as appropriate.
 ```sh
 sudo pacman -R pawbyte
@@ -92,9 +103,8 @@ if you created one. GNOME settings can be reset with
 - Installer permissions tested with a mock makepkg in a read-only source folder.
 - Qt-dependent compositor parser fixtures are included for CTest during local
   installation; not run in our creation environment (no Qt headers or CMake).
-- Full Qt build, real GNOME Shell extension loading, and live KDE, Hyprland,
-  Niri sessions have not been tested. GNOME version targets are not a verified
-  compatibility certification. CPU/RAM consumption is not measured.
+- Arch native Qt CI reported a build failure; real GNOME Shell extension loading and live KDE, Hyprland and Niri sessions remain unverified. GNOME version targets are not a verified compatibility certification.
+- Windows x64 GitHub Actions build and automated tests passed; actual Windows desktop compatibility and CPU/RAM consumption are not measured.
 - Window tops are simplified platforms, not full occlusion geometry; vertical
   climbing and cross-monitor travel are not implemented. Niri tiled geometry
   remains limited by its IPC.

@@ -18,14 +18,16 @@ body:
         - GNOME
         - Hyprland
         - Niri
+        - Windows 10
+        - Windows 11
         - Other
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Distribution, compositor version, and session type
-      placeholder: "Arch Linux, Plasma 6, Wayland"
+      label: OS version, architecture, and compositor/session type if applicable
+      placeholder: "Arch Linux / Plasma 6 / Wayland, or Windows 11 x64 / 150% DPI"
     validations:
       required: true
   - type: textarea

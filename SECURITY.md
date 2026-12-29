@@ -1,6 +1,6 @@
 # Security policy
 
-Pawbyte uses local compositor IPC and session D-Bus to read window geometry. It does not require network access, credentials, or elevated privileges at runtime.
+On Linux, Pawbyte uses local compositor IPC and session D-Bus to read window geometry. On Windows, native WinEvent notifications and local window rectangles provide geometry; the optional per-user startup setting uses the Run registry key. It does not require network access, credentials, or elevated privileges at runtime.
 
 The newest preview release is the main target for fixes; earlier previews are not maintained independently.
 

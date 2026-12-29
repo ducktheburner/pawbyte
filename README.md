@@ -6,11 +6,11 @@
 
 **Tiny paws. Big desktop energy.**
 
-Lightweight, interactive pixel-art desktop pets for **KDE Plasma · GNOME · Hyprland · Niri**.
+Lightweight, interactive pixel-art desktop pets for **KDE Plasma · GNOME · Hyprland · Niri · Windows 10/11 (x64)**.
 
 [![Version](https://img.shields.io/badge/version-0.3.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux-1793d1)](docs/INSTALL.md)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-1793d1)](docs/INSTALL.md)
 
 <img src="gnome/assets/0-0-0-96.png" width="80" alt="Ember fox">
 <img src="gnome/assets/1-0-0-96.png" width="80" alt="Moss frog">
@@ -20,7 +20,7 @@ Lightweight, interactive pixel-art desktop pets for **KDE Plasma · GNOME · Hyp
 
 </div>
 
-> **Preview release:** v0.3.0 is an early source release. The standalone physics, interaction, GNOME core, schema, asset and mocked bridge tests pass. A full native Qt build and live tests on each compositor are still required. Please report regressions.
+> **Preview release:** v0.3.0 is an early cross-platform preview. The Windows x64 GitHub Actions build and automated tests have passed ([build #52594432167](https://github.com/ducktheburner/pawbyte/actions/runs/52594432167)). Linux standalone logic tests pass, but Arch native Qt workflow has reported a build failure. No full live compositor or Windows desktop compatibility certification yet. Please report regressions.
 
 ## Features
 
@@ -34,6 +34,16 @@ Lightweight, interactive pixel-art desktop pets for **KDE Plasma · GNOME · Hyp
 - No Electron, Chromium, ads, accounts, telemetry or internet access at runtime.
 
 ## Installation
+
+### Windows 10 / 11 (64-bit)
+
+1. Open [Releases](https://github.com/ducktheburner/pawbyte/releases/tag/v0.3.0) and download `Pawbyte-Windows-x64-0.3.0.zip` under Assets. If it has not yet been attached to the release, the successful [Windows CI run](https://github.com/ducktheburner/pawbyte/actions/runs/52594432167) provides the `pawbyte-windows-x64` artifact (GitHub sign-in may be required).
+2. Extract the portable ZIP into a folder you own.
+3. Double-click `Pawbyte.exe`. Open its fox icon in the Windows notification area to control the pets.
+
+No setup wizard, administrator privileges, separate Qt installation, or Electron runtime is required. The executable is unsigned; verify its provenance and checksum before running. The Windows source is maintained on the [windows-dev branch](https://github.com/ducktheburner/pawbyte/tree/windows-dev).
+
+[Detailed Windows guide](docs/WINDOWS.md).
 
 ### Arch Linux
 
@@ -75,6 +85,7 @@ Read the [detailed installation guide](docs/INSTALL.md) for GNOME's first-launch
 | GNOME Shell 46–51 | Native GJS Shell extension | Mutter window geometry | Preview, versions not certified |
 | Hyprland | C++/Qt + layer-shell | Read-only Hyprland IPC | Preview, not live-tested |
 | Niri | C++/Qt + layer-shell | Read-only Niri IPC, geometry permitting | Preview, not live-tested |
+| Windows 10/11 x64 | Native C++/Win32 + GDI | Visible window rectangles and WinEvent notifications | CI build/tests passed; live desktop testing pending |
 
 On KDE, enable **Pawbyte Window Bridge** in System Settings → KWin Scripts for window-aware movement. On GNOME, log out and back in once after installing or upgrading, then run `pawbyte` or enable the Pawbyte extension. Hyprland and Niri need no additional compositor configuration for normal launch.
 
@@ -94,9 +105,9 @@ The **Interact with pets** menu also supports Pat all, Feed all, Play with all, 
 
 ## Designed to be lightweight
 
-Pawbyte uses tiny native raster windows on KDE, Hyprland and Niri, and small Shell actors on GNOME. It does not run a full-screen transparent webview.
+Pawbyte uses tiny native Qt raster windows on KDE, Hyprland and Niri, small Shell actors on GNOME, and native alpha-layered Win32 windows on Windows. It does not run a full-screen transparent webview.
 
-- C++17 and Qt 6 for native desktops; GJS inside GNOME Shell.
+- C++17 and Qt 6 for the Linux native desktops; GJS inside GNOME Shell; C++17 and Win32/GDI on Windows.
 - One shared simulation timer, default 20 FPS; optional 15 FPS Eco mode.
 - Cached pixel sprites and window ledges, redraws only when required.
 - Simulation halts when pets are hidden, paused, or all sleeping on stable surfaces.
@@ -126,6 +137,18 @@ Run the native binary from the build directory for KDE/Hyprland/Niri (requires a
 
 The GNOME extension is installed by the Arch package. See [architecture](docs/ARCHITECTURE.md) for the source layout.
 
+### Build Windows from source
+
+Check out the [windows-dev branch](https://github.com/ducktheburner/pawbyte/tree/windows-dev), which contains the native Win32 project. Install Visual Studio C++ Build Tools, Windows SDK and CMake, then open a developer terminal:
+
+```powershell
+cmake -S windows -B build-windows -A x64
+cmake --build build-windows --config Release
+ctest --test-dir build-windows -C Release --output-on-failure
+```
+
+The output is `build-windows/Release/Pawbyte.exe`. GitHub Actions also generates a portable Windows ZIP and SHA-256 checksum from this branch. No Linux build files are required for the Windows target.
+
 ### Tests without a desktop session
 
 ```bash
@@ -135,7 +158,7 @@ node tests/bridge_test.js
 node tests/gnome_core_test.mjs
 ```
 
-Qt-dependent parser tests are included in CTest. A GitHub Actions workflow is provided to build and test against current Arch packages; it has not yet run on GitHub.
+Qt-dependent parser tests are included in CTest. The Arch CI workflow has run but reported a build failure; the Windows x64 build and automated tests completed successfully.
 
 ### Create an Arch release ZIP
 
@@ -147,6 +170,12 @@ The ZIP and SHA-256 checksum are written to `dist/`. The release is a source ins
 
 ## Uninstall
 
+### Windows
+
+Disable **Launch at login** in the notification area menu, quit Pawbyte, then delete its extracted folder. Optionally remove only its settings file at `%LOCALAPPDATA%\Pawbyte\settings.ini`.
+
+### Arch Linux
+
 Quit Pawbyte and disable the KWin bridge or GNOME extension if enabled.
 
 ```bash
@@ -157,8 +186,8 @@ Remove optional Pawbyte-only settings or startup entries as described in [docs/I
 
 ## Contributing
 
-Bug reports, compatibility testing, original pixel characters and improvements are welcome. Please include the compositor version, session type and actual error logs. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, compatibility testing, original pixel characters and improvements are welcome. Please include the platform and version, compositor/session type on Linux, and actual error logs. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Pawbyte's source code and included original pixel art are available under the [MIT License](LICENSE). Qt, KDE, GNOME and compositor components are independent projects with their own licenses. Pawbyte is not affiliated with those projects.
+Pawbyte's source code and included original pixel art are available under the [MIT License](LICENSE). Qt, KDE, GNOME, compositor components and Microsoft Windows are independent projects/products with their own licenses. Pawbyte is not affiliated with those projects.

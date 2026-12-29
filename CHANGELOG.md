@@ -9,6 +9,8 @@ All notable project changes are documented here.
 - Native GNOME Shell extension with original assets and matching pet interaction behavior.
 - Standalone controls window for trayless desktops; `--settings` and `--quit` commands.
 - A session-aware launcher, compositor parser fixtures and GNOME core tests.
+- Windows 10/11 x64 native Win32 port on the `windows-dev` branch, with the same three pets, interactions, window-ledges, tray controls and login option.
+- Portable Windows executable, ZIP and checksum built by Windows GitHub Actions; automated build/tests passed.
 
 ### Retained
 - All v0.2.0 interactions, character choices, movement and performance controls.
@@ -16,7 +18,7 @@ All notable project changes are documented here.
 - User-owned cache directory installer and typed LayerShellQt anchor flags.
 
 ### Limitations
-- Live compositor testing and full Qt build are still pending.
+- Live Linux compositor and Windows desktop testing remain pending; Linux Qt CI reported a build failure. Windows native CI passed.
 - Niri may omit tiled-window geometry; vertical climbing and cross-monitor movement are not implemented.
 
 ## 0.2.0 — 2026-12-30
