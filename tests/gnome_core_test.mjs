@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {step,action,advance} from '../gnome/core.mjs';
+const a={x:0,y:0,width:800,height:600};
+let p={x:100,y:0,vx:0,vy:0,grounded:false};
+for(let i=0;i<120;i++)step(p,a,48,[{left:0,right:300,y:240}],.04);
+assert.equal(p.y,192);assert.equal(p.grounded,true);
+p.vx=100;for(let i=0;i<130;i++)step(p,a,48,[{left:0,right:300,y:240}],.04);
+assert.equal(p.y,552);
+p={...p,rest:0,size:48,direction:1,time:0,asleep:false,reaction:'none',remaining:0};
+action(p,'pat');assert.equal(p.reaction,'heart');assert.equal(p.vy,-210);
+action(p,'play');assert.equal(p.reaction,'star');assert.equal(p.vy,-410);
+action(p,'feed');assert.equal(p.reaction,'snack');advance(p,.06,42,a,[]);assert.equal(p.vx,0);
+action(p,'nap');assert.equal(p.asleep,true);advance(p,.06,42,a,[]);assert.equal(p.reaction,'sleep');
+action(p,'wake');assert.equal(p.asleep,false);assert.equal(p.reaction,'heart');
+console.log('GNOME physics and interaction tests passed');

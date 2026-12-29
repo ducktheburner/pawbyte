@@ -1,0 +1,8 @@
+{
+  "uuid": "pawbyte@desktop",
+  "name": "Pawbyte",
+  "description": "Original lightweight interactive desktop pets for GNOME.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "version": 3,
+  "settings-schema": "org.gnome.shell.extensions.pawbyte"
+}

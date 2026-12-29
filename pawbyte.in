@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-}" in
+  --version) echo "Pawbyte 0.3.0"; exit 0 ;;
+  --help) printf '%s\n' 'pawbyte [--settings|--quit|--version]' 'GNOME: controls in the top panel. Other supported desktops: tray or settings window.'; exit 0 ;;
+esac
+desktop="${XDG_CURRENT_DESKTOP:-}"
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -z "${NIRI_SOCKET:-}" && "${desktop,,}" == *gnome* ]]; then
+    command -v gnome-extensions >/dev/null || { echo "GNOME Shell extensions CLI not installed." >&2; exit 1; }
+    if [[ "${1:-}" == --quit ]]; then exec gnome-extensions disable pawbyte@desktop; fi
+    if ! gnome-extensions enable pawbyte@desktop; then
+        echo 'Log out and log back in once after installation, then run pawbyte again.' >&2
+        exit 1
+    fi
+    echo "Pawbyte is enabled. Open the paw icon in the GNOME top panel for controls."
+    exit 0
+fi
+if [[ -n "${WAYLAND_DISPLAY:-}" && -z "${QT_QPA_PLATFORM:-}" ]]; then export QT_QPA_PLATFORM=wayland; fi
+exec "@CMAKE_INSTALL_FULL_LIBEXECDIR@/pawbyte" "$@"

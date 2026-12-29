@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a crash, installation error, or desktop compatibility problem
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Pawbyte version
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: desktop
+    attributes:
+      label: Desktop
+      options:
+        - KDE Plasma
+        - GNOME
+        - Hyprland
+        - Niri
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Distribution, compositor version, and session type
+      placeholder: "Arch Linux, Plasma 6, Wayland"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error output (remove personal information)
+      render: shell

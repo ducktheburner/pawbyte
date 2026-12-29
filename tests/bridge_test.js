@@ -1,0 +1,17 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+const sig = () => ({connect:()=>{}});
+const desktop={id:'one'};
+const w = {normalWindow:true,minimized:false,hidden:false,onAllDesktops:false,desktops:[desktop],activities:[],frameGeometry:{x:30,y:40,width:500,height:300},fullScreen:false};
+const other = {...w,desktops:[{id:'two'}]};
+const calls=[];
+const workspace={windowList:()=>[w,other,{...w,minimized:true},{...w,normalWindow:false}],activeWindow:w,currentDesktop:desktop,currentActivity:'one',windowAdded:sig(),windowRemoved:sig(),windowActivated:sig(),currentDesktopChanged:sig(),currentActivityChanged:sig()};
+const ctx={workspace,callDBus:(...a)=>calls.push(a)};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('kwin/contents/code/main.js','utf8'),ctx);
+assert.deepStrictEqual(JSON.parse(calls[0][4]),{rectangles:[[30,40,500,300]],fullscreen:null});
+ctx.publish(false);assert.strictEqual(calls.length,1,"unchanged geometry is not sent twice");
+ctx.publish(true);assert.strictEqual(calls.length,2,"focus refresh sends current geometry again");
+w.fullScreen=true;ctx.publish();
+assert.deepStrictEqual(JSON.parse(calls[2][4]).fullscreen,[30,40,500,300]);
+console.log('Bridge mock tests passed');

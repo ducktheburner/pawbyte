@@ -1,0 +1,11 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.pawbyte" path="/org/gnome/shell/extensions/pawbyte/">
+    <key name="count" type="i"><default>2</default></key>
+    <key name="size" type="i"><default>48</default></key>
+    <key name="kind" type="i"><default>-1</default></key>
+    <key name="speed" type="i"><default>42</default></key>
+    <key name="fps" type="i"><default>20</default></key>
+    <key name="avoid-fullscreen" type="b"><default>true</default></key>
+    <key name="show-at-login" type="b"><default>true</default></key>
+  </schema>
+</schemalist>

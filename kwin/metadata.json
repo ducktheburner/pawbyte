@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "pawbyte-bridge",
+    "Name": "Pawbyte Window Bridge",
+    "Description": "Shares local window rectangles with Pawbyte for pet physics.",
+    "Icon": "pawbyte",
+    "Version": "0.3.0",
+    "License": "MIT",
+    "EnabledByDefault": false
+  },
+  "KPackageStructure": "KWin/Script",
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

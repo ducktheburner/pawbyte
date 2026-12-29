@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $EUID -eq 0 ]]; then
+  echo "Run this as your normal user, not with sudo." >&2
+  exit 1
+fi
+release=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+command -v makepkg >/dev/null || { echo "Install Arch base-devel first: sudo pacman -S --needed base-devel" >&2; exit 1; }
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/pawbyte"
+mkdir -p -- "$cache"
+builddir=$(mktemp -d "$cache/build.XXXXXXXX")
+trap 'rm -rf -- "$builddir"' EXIT
+install -m644 -- "$release/PKGBUILD" "$release/pawbyte-@VERSION@.tar.gz" "$builddir/"
+cd -- "$builddir"
+echo "Building Pawbyte from a writable user-owned directory."
+BUILDDIR="$builddir" makepkg -si

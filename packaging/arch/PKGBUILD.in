@@ -1,0 +1,22 @@
+pkgname=pawbyte
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Lightweight interactive pets for KDE, GNOME, Hyprland and Niri'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('qt6-base' 'qt6-wayland' 'layer-shell-qt' 'glibc' 'gcc-libs')
+makedepends=('cmake' 'ninja')
+optdepends=('kwin: optional KDE window-aware movement' 'gnome-shell: GNOME pet extension' 'hyprland: Hyprland compositor integration' 'niri: Niri compositor integration')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('@SHA256@')
+build() {
+  cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build"
+}
+check() {
+  ctest --test-dir "$srcdir/build" --output-on-failure
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+  install -Dm644 "$srcdir/$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

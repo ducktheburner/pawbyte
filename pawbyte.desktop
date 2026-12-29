@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pawbyte
+Comment=Tiny animated desktop pets
+Exec=pawbyte
+Icon=pawbyte
+Terminal=false
+Categories=Utility;Amusement;
+StartupNotify=false
